@@ -13,7 +13,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
   const { certificateId } = await params;
 
   const certificate = await db.certificate.findUnique({
-    where: { certificateId },
+    where: { id: certificateId },
     include: {
       user: { select: { name: true, email: true } },
       course: { select: { title: true, slug: true } },
@@ -27,7 +27,6 @@ export default async function VerifyCertificatePage({ params }: Props) {
   return (
     <div className="flex min-h-[80vh] items-center justify-center p-4">
       <Card className="w-full max-w-lg overflow-hidden">
-        {/* Verification badge */}
         <div className="flex items-center justify-center bg-green-500/10 py-6">
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-green-500/20">
             <CheckCircle2 className="h-10 w-10 text-green-500" />
@@ -35,7 +34,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
         </div>
 
         <CardHeader className="text-center">
-          <Badge variant="secondary" className="mx-auto mb-2">
+          <Badge variant="success" className="mx-auto mb-2">
             Verified Certificate
           </Badge>
           <CardTitle className="text-2xl">
@@ -63,7 +62,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
               <span className="text-muted-foreground">Certificate ID</span>
-              <p className="font-mono text-xs font-medium">{certificate.certificateId}</p>
+              <p className="font-mono text-xs font-medium">{certificate.id}</p>
             </div>
             <div>
               <span className="text-muted-foreground">Issued</span>
@@ -87,7 +86,6 @@ export default async function VerifyCertificatePage({ params }: Props) {
             </div>
           </div>
 
-          {/* QR Code placeholder */}
           <div className="flex items-center justify-center gap-2 rounded-xl border bg-muted/30 p-4">
             <QrCode className="h-8 w-8 text-muted-foreground" />
             <span className="text-sm text-muted-foreground">

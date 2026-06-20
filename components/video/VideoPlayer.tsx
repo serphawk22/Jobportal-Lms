@@ -65,7 +65,7 @@ export function VideoPlayer({
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [showBookmarkInput, setShowBookmarkInput] = useState(false);
   const [bookmarkLabel, setBookmarkLabel] = useState("");
-  const controlsTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const controlsTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Load bookmarks
   useEffect(() => {
@@ -89,7 +89,7 @@ export function VideoPlayer({
   }, []);
 
   // Progress tracking
-  const progressRef = useRef<ReturnType<typeof setInterval>>();
+  const progressRef = useRef<ReturnType<typeof setInterval>>(undefined);
   useEffect(() => {
     if (playing) {
       progressRef.current = setInterval(async () => {

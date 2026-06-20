@@ -14,7 +14,7 @@ export async function GET(req: Request) {
     }
 
     const certificate = await db.certificate.findUnique({
-      where: { certificateId },
+      where: { id: certificateId },
       include: {
         user: { select: { name: true, email: true } },
         course: { select: { title: true, slug: true } },
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
     return NextResponse.json({
       valid: true,
       certificate: {
-        id: certificate.certificateId,
+        id: certificate.id,
         recipientName: certificate.user.name,
         recipientEmail: certificate.user.email,
         courseTitle: certificate.course.title,

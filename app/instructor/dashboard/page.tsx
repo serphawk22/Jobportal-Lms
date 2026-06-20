@@ -61,8 +61,8 @@ export default async function InstructorDashboardPage() {
   const session = await getSession();
   if (!session?.user) redirect("/login");
 
-  const userId = session.user.id;
-  const userRole = session.user.role;
+  const userId = session.user.id!;
+  const userRole = session.user.role!;
   if (userRole !== "INSTRUCTOR") redirect("/dashboard");
 
   const data = await getInstructorData(userId);

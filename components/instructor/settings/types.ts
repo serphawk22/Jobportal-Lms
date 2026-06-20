@@ -7,7 +7,6 @@ export type InstructorSettingsTab =
   | "payout"
   | "teaching"
   | "appearance"
-  | "integrations"
   | "privacy";
 
 export interface ProfileData {

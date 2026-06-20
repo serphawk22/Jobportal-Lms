@@ -83,7 +83,7 @@ export default async function LearnPage({ params }: LearnPageProps) {
   const session = await getSession();
   if (!session?.user) redirect("/login");
 
-  const userId = session.user.id;
+  const userId = session.user.id!;
   const { courseId, lessonId } = await params;
   const data = await getLearnData(courseId, lessonId, userId);
 

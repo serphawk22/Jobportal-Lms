@@ -9,7 +9,7 @@ export default async function InstructorLiveClassesPage() {
   const role = session.user.role;
   if (role !== "INSTRUCTOR" && role !== "ADMIN") redirect("/login");
 
-  const content = <InstructorLiveClassesClient userId={session.user.id} userName={session.user.name || "Instructor"} />;
+  const content = <InstructorLiveClassesClient userId={session.user.id!} userName={session.user.name || "Instructor"} />;
 
   return <DashboardLayout role="INSTRUCTOR">{content}</DashboardLayout>;
 }

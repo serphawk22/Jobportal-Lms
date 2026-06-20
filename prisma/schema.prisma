@@ -164,12 +164,14 @@ model OrderItem {
 }
 
 model Certificate {
-  id        String   @id @default(cuid())
-  userId    String
-  courseId  String
-  issuedAt  DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
-  course    Course   @relation(fields: [courseId], references: [id])
+  id          String    @id @default(cuid())
+  userId      String
+  courseId    String
+  issuedAt    DateTime  @default(now())
+  revokedAt   DateTime?
+  grade       String?
+  user        User      @relation(fields: [userId], references: [id])
+  course      Course    @relation(fields: [courseId], references: [id])
 
   @@unique([userId, courseId])
 }

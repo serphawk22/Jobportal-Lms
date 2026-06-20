@@ -45,7 +45,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
   let isEnrolled = false;
   if (session?.user) {
     const enrollment = await db.enrollment.findUnique({
-      where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
+      where: { userId_courseId: { userId: session.user.id!, courseId: course.id } },
       select: { id: true },
     });
     isEnrolled = !!enrollment;
@@ -53,7 +53,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
   let existingReview = null;
   if (session?.user && isEnrolled) {
     existingReview = await db.review.findUnique({
-      where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
+      where: { userId_courseId: { userId: session.user.id!, courseId: course.id } },
       select: { rating: true, comment: true },
     });
   }

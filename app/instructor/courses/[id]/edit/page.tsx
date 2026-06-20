@@ -4,7 +4,7 @@ import { getSession } from "@/lib/session";
 import { CourseBuilder } from "@/components/instructor/CourseBuilder";
 
 interface EditCoursePageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 async function getCourseData(courseId: string, instructorId: string) {
@@ -31,8 +31,8 @@ export default async function EditCoursePage(props: EditCoursePageProps) {
   const session = await getSession();
   if (!session?.user) redirect("/login");
 
-  const userId = session.user.id;
-  const userRole = session.user.role;
+  const userId = session.user.id!;
+  const userRole = session.user.role!;
   if (userRole !== "INSTRUCTOR") redirect("/dashboard");
 
   const categories = await db.category.findMany({
