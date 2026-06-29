@@ -134,7 +134,7 @@ export default function InstructorRegisterPage() {
 
   if (submitted) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-violet-50 via-white to-purple-50 px-4 py-12">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 via-white to-primary-50 px-4 py-12">
         <div className="w-full max-w-lg text-center">
           <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
             <CheckCircle className="h-10 w-10 text-green-600" />
@@ -150,7 +150,7 @@ export default function InstructorRegisterPage() {
           <div className="mt-8 flex justify-center gap-4">
             <Link
               href="/instructor/auth/login"
-              className="rounded-lg bg-gradient-to-r from-violet-600 to-purple-700 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-violet-700 hover:to-purple-800"
+              className="rounded-lg bg-gradient-to-r from-primary-600 to-primary-700 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-primary-700 hover:to-primary-800"
             >
               Go to Login
             </Link>
@@ -167,7 +167,7 @@ export default function InstructorRegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-violet-50 via-white to-purple-50 px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 via-white to-primary-50 px-4 py-12">
       <div className="w-full max-w-lg">
         <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
           {/* Header */}
@@ -186,7 +186,7 @@ export default function InstructorRegisterPage() {
                   <div
                     className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${
                       s <= step
-                        ? "bg-gradient-to-r from-violet-600 to-purple-700 text-white"
+                        ? "bg-primary text-white"
                         : "bg-gray-100 text-gray-400"
                     }`}
                   >
@@ -195,7 +195,7 @@ export default function InstructorRegisterPage() {
                   {s < 3 && (
                     <div
                       className={`mx-2 h-1 w-12 rounded sm:w-20 ${
-                        s < step ? "bg-violet-600" : "bg-gray-200"
+                        s < step ? "bg-primary-600" : "bg-gray-200"
                       }`}
                     />
                   )}
@@ -221,7 +221,7 @@ export default function InstructorRegisterPage() {
                   type="text"
                   placeholder="John Doe"
                   {...step1.register("name")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 {step1.formState.errors.name && (
                   <p className="text-xs text-red-500">{step1.formState.errors.name.message}</p>
@@ -238,7 +238,7 @@ export default function InstructorRegisterPage() {
                   autoComplete="email"
                   placeholder="instructor@example.com"
                   {...step1.register("email")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 {step1.formState.errors.email && (
                   <p className="text-xs text-red-500">{step1.formState.errors.email.message}</p>
@@ -256,7 +256,7 @@ export default function InstructorRegisterPage() {
                     autoComplete="new-password"
                     placeholder="Min. 8 chars, uppercase + number"
                     {...step1.register("password")}
-                    className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                    className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                   />
                   <button
                     type="button"
@@ -282,7 +282,7 @@ export default function InstructorRegisterPage() {
                     autoComplete="new-password"
                     placeholder="Re-enter your password"
                     {...step1.register("confirmPassword")}
-                    className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                    className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                   />
                   <button
                     type="button"
@@ -299,7 +299,7 @@ export default function InstructorRegisterPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-purple-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-violet-700 hover:to-purple-800"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 hover:bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all"
               >
                 Next Step
                 <ArrowRight className="h-4 w-4" />
@@ -317,7 +317,7 @@ export default function InstructorRegisterPage() {
                 <select
                   id="specialization"
                   {...step2.register("specialization")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 >
                   <option value="">Select specialization</option>
                   {specializations.map((s) => (
@@ -342,7 +342,7 @@ export default function InstructorRegisterPage() {
                   max={50}
                   placeholder="5"
                   {...step2.register("experience")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 {step2.formState.errors.experience && (
                   <p className="text-xs text-red-500">{step2.formState.errors.experience.message}</p>
@@ -358,7 +358,7 @@ export default function InstructorRegisterPage() {
                   type="url"
                   placeholder="https://linkedin.com/in/yourprofile"
                   {...step2.register("linkedin")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 {step2.formState.errors.linkedin && (
                   <p className="text-xs text-red-500">{step2.formState.errors.linkedin.message}</p>
@@ -374,7 +374,7 @@ export default function InstructorRegisterPage() {
                   rows={4}
                   placeholder="Tell us about your teaching experience and expertise (50-500 characters)"
                   {...step2.register("bio")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 resize-none"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 resize-none"
                 />
                 {step2.formState.errors.bio && (
                   <p className="text-xs text-red-500">{step2.formState.errors.bio.message}</p>
@@ -393,7 +393,7 @@ export default function InstructorRegisterPage() {
                 <button
                   type="button"
                   onClick={step2.handleSubmit(() => setStep(3))}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-purple-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-violet-700 hover:to-purple-800"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary-600 to-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-primary-700 hover:to-primary-800"
                 >
                   Review Application
                   <ArrowRight className="h-4 w-4" />
@@ -452,11 +452,11 @@ export default function InstructorRegisterPage() {
                   type="checkbox"
                   checked={agree}
                   onChange={(e) => setAgree(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
                 />
                 <span className="text-sm text-gray-600">
                   I agree to the{" "}
-                  <button type="button" className="font-medium text-violet-600 hover:text-violet-700 underline">
+                  <button type="button" className="font-medium text-primary-600 hover:text-primary-700 underline">
                     Instructor Terms &amp; Conditions
                   </button>
                 </span>
@@ -468,14 +468,14 @@ export default function InstructorRegisterPage() {
                   onClick={() => setStep(2)}
                   className="flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
                 >
-                  <ArrowLeft className="h-4 w-4" />
+                 
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={step2.handleSubmit(handleSubmitApplication)}
                   disabled={!agree || isLoading}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-purple-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-violet-700 hover:to-purple-800 disabled:opacity-50"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary-600 to-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-primary-700 hover:to-primary-800 disabled:opacity-50"
                 >
                   {isLoading ? (
                     <span className="flex items-center gap-2">
@@ -495,7 +495,7 @@ export default function InstructorRegisterPage() {
 
           <p className="mt-6 text-center text-sm text-gray-500">
             Already have an account?{" "}
-            <Link href="/instructor/auth/login" className="font-medium text-violet-600 transition-colors hover:text-violet-700">
+            <Link href="/instructor/auth/login" className="font-medium text-primary-600 transition-colors hover:text-primary-700">
               Sign in
             </Link>
           </p>

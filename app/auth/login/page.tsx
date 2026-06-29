@@ -72,13 +72,10 @@ export default function StudentLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-sky-50 via-white to-blue-50 px-4 py-12 sm:px-6 lg:px-8">
+    <div className="flex min-h-screen items-center justify-center bg-background from-sky-50 via-white to-blue-50 px-4 py-12 sm:px-6 lg:px-8">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700">
-              <GraduationCap className="h-7 w-7 text-white" />
-            </div>
             <h1 className="text-2xl font-bold text-gray-900">LMS</h1>
             <p className="mt-1 text-sm text-gray-500">Sign in to your account</p>
           </div>
@@ -100,7 +97,7 @@ export default function StudentLoginPage() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 {...register("email")}
-                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {errors.email && (
                 <p className="text-xs text-red-500">{errors.email.message}</p>
@@ -118,7 +115,7 @@ export default function StudentLoginPage() {
                   autoComplete="current-password"
                   placeholder="Enter your password"
                   {...register("password")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 <button
                   type="button"
@@ -136,7 +133,7 @@ export default function StudentLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-blue-700 hover:to-blue-800 disabled:opacity-50"
+              className="flex w-full items-center justify-center rounded-lg bg-primary-600 hover:bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">
@@ -176,14 +173,14 @@ export default function StudentLoginPage() {
 
             <p className="text-center text-sm text-gray-500">
               Don&apos;t have an account?{" "}
-              <Link href="/auth/register" className="font-medium text-blue-600 transition-colors hover:text-blue-700">
+              <Link href="/auth/register" className="font-medium text-primary-600 transition-colors hover:text-primary-700">
                 Sign up
               </Link>
             </p>
 
             <p className="text-center text-sm text-gray-500">
               Are you an instructor?{" "}
-              <Link href="/instructor/auth/login" className="font-medium text-blue-600 transition-colors hover:text-blue-700">
+              <Link href="/instructor/auth/login" className="font-medium text-primary-600 transition-colors hover:text-primary-700">
                 Login here
               </Link>
             </p>

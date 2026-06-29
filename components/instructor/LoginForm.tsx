@@ -65,7 +65,7 @@ export default function InstructorLoginForm() {
 
   return (
     <div className="flex min-h-screen">
-      <div className="hidden w-1/2 flex-col justify-center bg-gradient-to-br from-indigo-900 via-purple-900 to-violet-800 p-12 lg:flex">
+      <div className="hidden w-1/2 flex-col justify-center bg-gradient-to-br from-primary-900 via-primary-900 to-primary-900 p-12 lg:flex">
         <div className="mx-auto max-w-md">
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-white/20">
             <GraduationCap className="h-7 w-7 text-white" />
@@ -111,7 +111,7 @@ export default function InstructorLoginForm() {
         </div>
       </div>
 
-      <div className="flex w-full items-center justify-center px-4 py-12 sm:px-6 lg:w-1/2 lg:px-12">
+      <div className="flex w-full items-center bg-white justify-center px-4 py-12 sm:px-6 lg:w-1/2 lg:px-12">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center lg:text-left">
             <h1 className="text-2xl font-bold text-gray-900">Instructor Portal</h1>
@@ -137,7 +137,7 @@ export default function InstructorLoginForm() {
                 autoComplete="email"
                 placeholder="instructor@example.com"
                 {...register("email")}
-                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {errors.email && (
                 <p className="text-xs text-red-500">{errors.email.message}</p>
@@ -155,7 +155,7 @@ export default function InstructorLoginForm() {
                   autoComplete="current-password"
                   placeholder="Enter your password"
                   {...register("password")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 <button
                   type="button"
@@ -173,7 +173,7 @@ export default function InstructorLoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-purple-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-violet-700 hover:to-purple-800 disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary-600 to-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-primary-700 hover:to-primary-700 disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">
@@ -191,12 +191,12 @@ export default function InstructorLoginForm() {
             <div className="space-y-2 text-center text-sm text-gray-500">
               <p>
                 New instructor?{" "}
-                <Link href="/instructor/auth/register" className="font-medium text-violet-600 transition-colors hover:text-violet-700">
+                <Link href="/instructor/auth/register" className="font-medium text-primary-600 transition-colors hover:text-violet-700">
                   Apply here
                 </Link>
               </p>
               <p>
-                <Link href="/auth/login" className="font-medium text-violet-600 transition-colors hover:text-violet-700">
+                <Link href="/auth/login" className="font-medium text-primary-600 transition-colors hover:text-violet-700">
                   Student? Login here
                 </Link>
               </p>

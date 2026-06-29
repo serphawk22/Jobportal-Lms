@@ -23,7 +23,6 @@ import {
   GraduationCap,
   PlusCircle,
   DollarSign,
-  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -116,8 +115,6 @@ export function Navbar() {
     setUserMenuOpen(false);
   }, [pathname]);
 
-  if (!mounted) return null;
-
   const navLinks = isAuthenticated
     ? role === "ADMIN"
       ? adminLinks
@@ -138,8 +135,9 @@ export function Navbar() {
     role === "INSTRUCTOR" ? "Instructor" : "Student";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background backdrop-blur-xl">
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8">
+
         {/* Logo + Nav */}
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center">
@@ -159,7 +157,7 @@ export function Navbar() {
                     "flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200",
                     isActive
                       ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                      : "text-muted-foreground hover:bg-primary hover:text-background"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -172,6 +170,23 @@ export function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
+
+          {/* ── Theme toggle — always visible and always inline ── */}
+          {mounted && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="rounded-xl text-muted-foreground"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              {theme === "dark" ? (
+                <Sun className="h-5 w-5" />
+              ) : (
+                <Moon className="h-5 w-5" />
+              )}
+            </Button>
+          )}
+
           {isLoading ? (
             /* Skeleton while loading */
             <div className="flex items-center gap-2">
@@ -181,20 +196,6 @@ export function Navbar() {
           ) : isAuthenticated && user ? (
             /* ── Authenticated ── */
             <div className="flex items-center gap-1">
-              {/* Theme toggle */}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-xl text-muted-foreground"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              >
-                {mounted && theme === "dark" ? (
-                  <Sun className="h-5 w-5" />
-                ) : (
-                  <Moon className="h-5 w-5" />
-                )}
-              </Button>
-
               <CartDropdown />
 
               <NotificationDropdown />

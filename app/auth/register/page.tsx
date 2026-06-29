@@ -82,9 +82,7 @@ export default function StudentRegisterPage() {
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700">
-              <GraduationCap className="h-7 w-7 text-white" />
-            </div>
+             
             <h1 className="text-2xl font-bold text-gray-900">Create Account</h1>
             <p className="mt-1 text-sm text-gray-500">Join CourseHub and start learning</p>
           </div>
@@ -106,7 +104,7 @@ export default function StudentRegisterPage() {
                 autoComplete="name"
                 placeholder="John Doe"
                 {...register("name")}
-                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {errors.name && (
                 <p className="text-xs text-red-500">{errors.name.message}</p>
@@ -123,7 +121,7 @@ export default function StudentRegisterPage() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 {...register("email")}
-                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {errors.email && (
                 <p className="text-xs text-red-500">{errors.email.message}</p>
@@ -141,7 +139,7 @@ export default function StudentRegisterPage() {
                   autoComplete="new-password"
                   placeholder="Min. 6 characters"
                   {...register("password")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 <button
                   type="button"
@@ -167,7 +165,7 @@ export default function StudentRegisterPage() {
                   autoComplete="new-password"
                   placeholder="Re-enter your password"
                   {...register("confirmPassword")}
-                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
                 />
                 <button
                   type="button"
@@ -185,7 +183,7 @@ export default function StudentRegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-blue-700 hover:to-blue-800 disabled:opacity-50"
+              className="flex w-full items-center justify-center rounded-lg bg-primary-600 hover:bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">
@@ -202,14 +200,14 @@ export default function StudentRegisterPage() {
 
             <p className="text-center text-sm text-gray-500">
               Already have an account?{" "}
-              <Link href="/auth/login" className="font-medium text-blue-600 transition-colors hover:text-blue-700">
+              <Link href="/auth/login" className="font-medium text-primary-600 transition-colors hover:text-primary-700">
                 Sign in
               </Link>
             </p>
 
             <p className="text-center text-sm text-gray-500">
               Want to teach?{" "}
-              <Link href="/instructor/auth/register" className="font-medium text-blue-600 transition-colors hover:text-blue-700">
+              <Link href="/instructor/auth/register" className="font-medium text-primary-600 transition-colors hover:text-primary-700">
                 Apply as Instructor
               </Link>
             </p>

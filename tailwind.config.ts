@@ -23,10 +23,17 @@ const config: Config = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
+     primary: {
+  DEFAULT: "hsl(var(--primary))",
+  50:  "hsl(var(--primary-50))",
+  300: "hsl(var(--primary-300))",
+  400: "hsl(var(--primary-400))",
+  500: "hsl(var(--primary-500))",
+  600: "hsl(var(--primary-600))",
+  700: "hsl(var(--primary-700))",
+  900: "hsl(var(--primary-900))",
+  foreground: "hsl(var(--primary-foreground))", 
+},
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",

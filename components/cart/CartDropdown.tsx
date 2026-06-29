@@ -28,7 +28,7 @@ export function CartDropdown() {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative rounded-xl p-2 text-muted-foreground transition hover:bg-accent/50 hover:text-foreground"
+        className="relative rounded-xl p-2 text-muted-foreground transition hover:bg-primary hover:text-background"
       >
         <ShoppingCart className="h-5 w-5" />
         {count > 0 && (
